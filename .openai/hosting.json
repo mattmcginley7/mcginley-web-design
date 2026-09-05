@@ -1,5 +1,8 @@
 {
   "d1": null,
   "project_id": "appgprj_6a61342c4e6c8191a85ddecc839c6b66",
-  "r2": null
+  "r2": null,
+  "static": {
+    "directory": "out"
+  }
 }

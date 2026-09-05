@@ -1,8 +1,9 @@
 "use client";
 
-import { FormEvent } from "react";
+import { FormEvent, useState } from "react";
 
 export default function InquiryForm() {
+  const [emailPrepared, setEmailPrepared] = useState(false);
   function prepareEmail(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -25,6 +26,7 @@ export default function InquiryForm() {
       message,
     ].join("\n");
 
+    setEmailPrepared(true);
     window.location.href = `mailto:matthewmcginley@live.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
@@ -61,10 +63,11 @@ export default function InquiryForm() {
       </label>
       <label>
         <span>Tell me about the project</span>
-        <textarea name="message" rows={5} required placeholder="What does your business do, and what would you like the website to accomplish?" />
+        <textarea name="message" rows={3} required placeholder="What does your business do, and what would you like the website to accomplish?" />
       </label>
-      <button className="button primary" type="submit">Prepare inquiry email <span aria-hidden="true">→</span></button>
-      <p className="form-note">This opens your email app with the details filled in. Nothing is submitted to a third party.</p>
+      <button className="button primary" type="submit">Let’s start the conversation <span aria-hidden="true">→</span></button>
+      {emailPrepared && <p className="form-status" role="status">Your email draft is ready to open. If your email app didn’t open, contact me at <a href="mailto:matthewmcginley@live.com">matthewmcginley@live.com</a>. Your inquiry has not been sent yet.</p>}
+      <p className="form-note">Opens a draft in your email app. Review it and hit send to get in touch.</p>
     </form>
   );
 }

@@ -16,9 +16,6 @@ export const metadata: Metadata = {
   title: "McGinley Web Design | Websites for Local Businesses",
   description:
     "Distinct, mobile-first websites for local businesses in Oxford, Pennsylvania and beyond.",
-  other: {
-    "codex-preview": "development",
-  },
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
