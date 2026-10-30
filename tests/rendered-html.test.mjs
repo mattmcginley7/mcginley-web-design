@@ -6,7 +6,7 @@ const output = new URL("../out/", import.meta.url);
 const html = await readFile(new URL("index.html", output), "utf8");
 
 test("static export includes the portfolio and inquiry fields", () => {
-  for (const text of ["Your business.", "Better online.", "Fajitas y Salsas", "Alluring Images", "Matt McGinley Training", "The Satoshi Chronicles"]) {
+  for (const text of ["Good websites", "personality.", "Fajitas y Salsas", "Alluring Images", "Matt McGinley Training", "The Satoshi Chronicles"]) {
     assert.ok(html.includes(text), `Missing portfolio content: ${text}`);
   }
   for (const field of ["name", "email", "business", "website", "project", "message"]) {
@@ -30,3 +30,4 @@ test("all section links resolve within the exported page", () => {
     assert.ok(html.includes(`id="${id}"`), `Missing section: ${id}`);
   }
 });
+

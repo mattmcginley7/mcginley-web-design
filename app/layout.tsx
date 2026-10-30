@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "McGinley Web Design | Websites for Local Businesses",
+  title: "Matt’s Studio | McGinley Web Design",
   description:
     "Distinct, mobile-first websites for local businesses in Oxford, Pennsylvania and beyond.",
   icons: {
