@@ -57,3 +57,18 @@ test("export has the retro mark, accessible light control, and contrast-safe the
     }
   }
 });
+
+test("project links use direct same-tab navigation and the four intended destinations", async () => {
+  const source = await readFile(new URL("../app/projects.ts", import.meta.url), "utf8");
+  const links = [...source.matchAll(/href: "([^"]+)"/g)].map(([, href]) => href);
+  assert.deepEqual(links, [
+    "https://demofajitas.netlify.app/",
+    "https://alluringimagesdemo.netlify.app/",
+    "https://mattmcginleytraining.netlify.app/",
+    "https://thesatoshichronicles.netlify.app/",
+  ]);
+  const cta = html.match(/<a\b[^>]*>Explore the website[^<]*/)?.[0];
+  assert.ok(cta, "Missing Explore the website link");
+  assert.match(cta, /href="https:\/\/demofajitas\.netlify\.app\/"/);
+  assert.doesNotMatch(cta, /target=/, "Explore needs to work without opening a new tab");
+});
