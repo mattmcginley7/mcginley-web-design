@@ -31,3 +31,29 @@ test("all section links resolve within the exported page", () => {
   }
 });
 
+
+test("export has the retro mark, accessible light control, and contrast-safe theme tokens", async () => {
+  const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
+  assert.match(html, /aria-pressed="true" aria-label="Studio lights"/);
+  assert.match(html, /href="\/mcg-mark\.svg#mcg-mark"/);
+  await access(new URL("mcg-mark.svg", output));
+  const luminance = (hex) => {
+    const sRGB = hex.match(/[\da-f]{2}/gi).map(channel => parseInt(channel, 16) / 255);
+    const lin = sRGB.map(x => x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4);
+    return lin.reduce((sum, value, i) => sum + value * [0.2126, 0.7152, 0.0722][i], 0);
+  };
+  for (const selector of [".studio", ".studio.night"]) {
+    const block = css.split(selector + "{").find((s, i) => i > 0 && s.split("}")[0].includes("--wall:"));
+    assert.ok(block, selector + " palette is missing");
+    const tokens = Object.fromEntries([...block.split("}")[0].matchAll(/--([\w-]+):#([\da-f]{6})/gi)].map(([, key, value]) => [key, value]));
+    for (const [text, surface] of [
+      ["ink", "wall"], ["ink", "glow"], ["accent", "wall"], ["accent", "glow"],
+      ["muted", "wall"], ["muted", "glow"], ["ink", "panel"], ["ink", "paper"],
+      ["muted", "panel-2"], ["muted", "paper"], ["accent", "paper"],
+      ["ink", "field"], ["muted", "field"], ["button-ink", "button"],
+    ]) {
+      const values = [luminance(tokens[text]), luminance(tokens[surface])].sort((a, b) => b - a);
+      assert.ok((values[0] + .05) / (values[1] + .05) >= 4.5, selector + " " + text + " on " + surface);
+    }
+  }
+});
