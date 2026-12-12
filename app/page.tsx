@@ -34,7 +34,7 @@ export default function Home(){
  <p>I build custom websites that help small businesses stand out and turn more visitors into customers.</p>
  <div className="actions"><a href="#work" className="button primary">See my work</a><a className="button outline" href="#contact">Start a project</a></div>
  </div>
- <div className="drive" aria-hidden="true"><img src="/miami.webp" alt="" fetchPriority="high" width="1672" height="941"/><i/><i/></div>
+ <div className="studio-art"><img src="/studio.webp" srcSet="/studio-mobile.webp 960w, /studio.webp 1672w" sizes="(max-width: 760px) 104vw, (min-width: 1500px) 818px, 55vw" alt="Illustration of Matt designing a website for desktop and mobile at sunset" fetchPriority="high" width="1672" height="941"/></div>
  </section>
  <div className="strip" aria-hidden="true"><div>{Array.from({length:4},(_,i)=><div key={i}>{['Custom design','Mobile-first','Development','Redesigns','Site care'].map(t=><span key={t}>{t}</span>)}</div>)}</div></div>
  <section className="wrap block" id="work">

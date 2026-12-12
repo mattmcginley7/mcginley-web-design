@@ -123,11 +123,8 @@ header{height:95px}
 @keyframes shine{25%,100%{transform:translateX(130%) skewX(-25deg)}}
 .hero{position:relative;display:flex;padding:clamp(56px,6.5vw,115px) 0 clamp(72px,8vw,135px);isolation:isolate}
 .hero>div:first-child{width:55%;z-index:1}
-.drive{position:absolute;right:-8%;width:68%;bottom:3%;pointer-events:none;mask-image:linear-gradient(to right,transparent,black 23%),linear-gradient(transparent,black 18%,black 84%,transparent);mask-composite:intersect}
-.drive img{display:block;width:100%;height:auto}
-.drive i{position:absolute;top:63%;left:22%;width:13%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(#fff9, #ffb33444 27%,transparent 70%);animation:glow 4s infinite}
-.drive i:last-child{left:47%}
-@keyframes glow{0%,65%,100%{opacity:.1}75%,88%{opacity:1}81%{opacity:.4}}
+.studio-art{position:absolute;right:-7%;width:62%;bottom:6%;pointer-events:none;mask-image:linear-gradient(to right,transparent,black 19%),linear-gradient(transparent,black 11%,black 89%,transparent);mask-composite:intersect}
+.studio-art img{display:block;width:100%;height:auto}
 h1,h2,em,h1 em{font:italic 800 min(7.62vw,114px)/.94 Vice,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.033em}
 h1,h2{margin-top:20px;text-shadow:0 0 35px #db78ff26}
 em,h1 em{font-size:1em;background:linear-gradient(#ffe463 7%,#ff8258 36%,#ff29a0 77%);color:transparent;background-clip:text;padding-right:.09em;filter:drop-shadow(0 0 15px #ff17983a)}
@@ -156,8 +153,8 @@ input,textarea,select{background-color:#11071e;border:1px solid #a98bb0;color:wh
 select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='12'%3E%3Cpath d='M2 2l7 7 7-7' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E")}
 ::placeholder{color:#b1a4c1}
 form .primary{background:var(--sun)}
-@media(min-width:1500px){.drive{mask-image:linear-gradient(to right,transparent,black 23%,black 90%,transparent),linear-gradient(transparent,black 18%,black 84%,transparent)}}
-@media(min-width:761px) and (max-width:1050px){.drive{bottom:12%}.hero p{max-width:30ch}}
+@media(min-width:1500px){.studio-art{mask-image:linear-gradient(to right,transparent,black 19%,black 90%,transparent),linear-gradient(transparent,black 11%,black 89%,transparent)}}
+@media(min-width:761px) and (max-width:1050px){.studio-art{bottom:12%}.hero p{max-width:30ch}}
 @media(max-width:760px){
 header{height:74px}
 .brand{font-size:1.53rem;gap:4px}
@@ -169,7 +166,7 @@ nav a{border-color:#ffffff25}
 h1{font-size:14.4vw;margin-top:17px}
 h2{font-size:12.5vw}
 .hero p{margin:19px auto 23px;max-width:34ch}
-.drive{position:relative;right:auto;width:120%;margin:10px 0 -1px;mask-image:linear-gradient(transparent,#000b 8%,black 20%,black 92%,#0007)}
+.studio-art{position:relative;right:auto;width:116%;margin:20px 0 -1px;mask-image:linear-gradient(transparent,black 11%,black 96%,#0009)}
 .strip span{height:54px}
 .portrait{width:100%;margin:auto}
 }

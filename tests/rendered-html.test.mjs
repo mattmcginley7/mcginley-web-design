@@ -33,7 +33,7 @@ test("all section links resolve within the exported page", () => {
 
 
 test("neon branding and project links are present", () => {
-  for (const asset of ["mcginley.svg","miami.webp"]) assert.ok(html.includes("/" + asset));
+  for (const asset of ["mcginley.svg","studio.webp","studio-mobile.webp"]) assert.ok(html.includes("/" + asset));
   for (const host of ["demofajitas","alluringimagesdemo","mattmcginleytraining","thesatoshichronicles"]) {
     const links = html.match(/<a\b[^>]*>/g).filter(tag => tag.includes(`href="https://${host}.netlify.app/"`));
     assert.equal(links.length, 3, host);
