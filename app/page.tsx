@@ -1,38 +1,53 @@
 "use client";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import InquiryForm from "./inquiry-form";
 import { projects } from "./projects";
 
-function Wordmark(){
- return <a className="wordmark" href="#top" aria-label="McGinley Web Design home">
-  <svg className="brand-mark" viewBox="0 0 360 194" aria-hidden="true"><use href="/mcg-mark.svg#mcg-mark"/></svg>
-  <span className="brand-type">McGinley <small>WEB DESIGN</small></span>
- </a>;
+function Logo(){
+ return <a className="brand" href="#top"><img width="366" height="116" src="/mcginley.svg" alt="McGinley Web Design"/></a>
 }
-
+const stories = [
+  "A diner can browse the menu or call in an order straight from the first screen.",
+  "Visitors get a feel for the salon before they walk in, with a call button right below the introduction.",
+  "Someone looking for a coach can compare packages, read training advice and try the fitness tools.",
+  "An organized collection of essays gives new readers a starting point and helps regulars find a specific topic."
+];
+const services = [
+ ["Custom websites","We’ll start with the question your customers ask most. For a contractor, that might be whether you serve their town. For a salon, it might be how to book. I’ll build the site around those decisions, from the first screen to the final tap."],
+ ["Website redesigns","Send me your current site and tell me where people get stuck. I’ll map out what to keep, simplify the navigation and rebuild the pages so they’re easy to use on a phone."],
+ ["Ongoing support","New services, seasonal menus or a change of hours? I can handle updates after launch so your customers always see the right information."]
+];
 export default function Home(){
- const [night,setNight]=useState(false);const [selected,setSelected]=useState(0);const [tidy,setTidy]=useState(false);const dialog=useRef<HTMLDialogElement>(null);const project=projects[selected];
- function openProject(i:number){setSelected(i);dialog.current?.showModal();}
- return <main className={night?'studio night':'studio'} id="top">
- <a className="skip" href="#work">Skip to projects</a>
- <nav className="navigation" aria-label="Main navigation"><Wordmark/><div className="nav-right"><a href="#about">Meet Matt</a><a className="nav-contact" href="#contact">Let’s talk <span>↗</span></a></div></nav>
- <section className="room" aria-label="Matt’s creative studio">
- <div className="sunlight" aria-hidden="true"/><div className="window" aria-hidden="true"><i/><i/><i/><i/></div>
- <header className="welcome"><div className="eyebrow"><span/> INDEPENDENT WEB DESIGNER · OXFORD, PA</div><h1>Good websites<br/>have <em>personality.</em><svg viewBox="0 0 390 20" aria-hidden="true"><path d="M5 13 Q180 -3 382 9 M80 18 Q250 2 360 14"/></svg></h1><p>Welcome to my little corner of the internet.<br/>I’m Matt. I build websites worth exploring.</p></header>
- <button type="button" className="light-switch" onClick={()=>setNight(value=>!value)} aria-pressed={!night} aria-label="Studio lights"><span className="switch-rocker" aria-hidden="true"/><span>Lights {night?"Off":"On"}</span></button>
- <div className="board-wrap" id="work"><div className="board-label"><span>THE PROJECT WALL</span><span>04 SELECTED WORKS</span></div><div className={'board '+(tidy?'tidy':'')}>
- <div className="board-top"><h2>A few things I’ve made.</h2><button onClick={()=>setTidy(!tidy)} aria-pressed={tidy}>{tidy?'↝ Make a little mess':'⌗ Tidy the board'}</button></div>
- <div className="pinned-projects">{projects.map((p,i)=><button key={p.number} className={'paper paper-'+i} onClick={()=>openProject(i)} aria-label={'Explore '+p.title}><span className="tape" aria-hidden="true"/><span className="paper-number">{p.number} / WEB DESIGN</span><div className="screenshot"><img src={p.image} alt={p.alt}/></div><span className="paper-caption"><span>{p.title}</span><b>↗</b></span><span className="paper-category">{p.category}</span></button>)}</div>
- <div className="board-bottom"><span className="handwritten">Pick a project to explore.</span><a className="sticky" href="#contact">Your website<br/>could be next.<span>Let’s make it happen ↗</span></a><span className="doodle" aria-hidden="true">✳</span></div>
- </div><div className="ledge" aria-hidden="true"><span className="marker"/><span className="eraser"/></div></div>
- <div className="room-footer"><span>BUILT WITH CURIOSITY. AND A LITTLE CHARACTER.</span><a href="#about">Pull up a chair ↓</a></div>
+ const [open,setOpen]=useState(false);
+ return <div id="top" onKeyDown={e=>{if(e.key==="Escape")setOpen(false)}}>
+ <header className="wrap" onClick={e=>{if((e.target as Element).closest('a'))setOpen(false)}}>
+ <Logo/>
+ <nav id="navigation" className={open?'open':''}><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a></nav>
+ <a className="button dark" href="#contact">Let’s talk</a>
+ <button className="menu" aria-label={open?'Close menu':'Open menu'} aria-expanded={open} aria-controls="navigation" onClick={()=>setOpen(!open)}><span/><span/></button>
+ </header>
+ <main>
+ <section className="hero wrap">
+ <div>
+ <div className="label"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12H22"/></svg> Web design in Oxford, PA</div>
+ <h1>Small business.<br/><em>Big impression.</em></h1>
+ <p>I build custom websites that help small businesses stand out and turn more visitors into customers.</p>
+ <div className="actions"><a href="#work" className="button primary">See my work</a><a className="button outline" href="#contact">Start a project</a></div>
+ </div>
+ <div className="drive" aria-hidden="true"><img src="/miami.webp" alt="" fetchPriority="high" width="1672" height="941"/><i/><i/></div>
  </section>
- <section className="desk-section" id="about"><div className="desk-top"/><div className="about-layout"><div className="portrait-paper"><span className="tape"/><img src="/matt-mcginley.jpg" alt="Matt McGinley"/><span className="handwritten">Hey, I’m Matt. ✌</span></div><div className="about-copy"><span className="eyebrow">THE PERSON BEHIND THE PIXELS</span><h2>Small-town roots.<br/><em>Big website energy.</em></h2><p>I’m Matt, a web designer based near Oxford, Pennsylvania. I’ve always loved technology and video games, but it was digging into how Bitcoin and Ethereum work that got me into coding. Now I build websites for small businesses and individuals, working directly with you to make a site that feels like yours.</p><p>Away from my desk, I’m a personal trainer. I love lifting, following the markets, and cheering for the Philadelphia Eagles.</p><div className="about-tags"><span>Design-minded</span><span>Mobile-first</span><span>Locally rooted</span></div></div></div>
- <div className="notebook" id="services"><div className="notebook-title"><span className="eyebrow">A LITTLE OF WHAT I DO</span><h2>From “what if”<br/> to <em>“it’s live.”</em></h2><span className="handwritten">Thoughtfully built, start to finish.</span></div><div className="services"><article><b>01</b><div><h3>A fresh start</h3><p>A custom website shaped around your business, your customers, and your personality.</p></div></article><article><b>02</b><div><h3>A new chapter</h3><p>A redesign that makes your existing site clearer, more memorable, and better on phones.</p></div></article><article><b>03</b><div><h3>A helping hand</h3><p>Ongoing care for the photos, services, hours, and details that change as you grow.</p></div></article></div></div>
- <div className="process"><span>OUR GAME PLAN</span><p>Get to know you <b>→</b> Find your look <b>→</b> Build it together <b>→</b> Put it out there</p></div></section>
- <section className="contact-section" id="contact"><div className="contact-copy"><span className="eyebrow">ONE GOOD IDEA STARTS A CONVERSATION</span><h2>Let’s put <em>your<br/>business</em> on the wall.</h2><p>Have a new idea, an old website, or no idea where to start? Tell me a little about it.</p><a href="mailto:matthewmcginley@live.com">matthewmcginley@live.com ↗</a><a href="tel:+14846432219">484-643-2219</a><span className="handwritten">Your next chapter starts here. ↗</span></div><InquiryForm/></section>
- <footer><Wordmark/><span>Made with personality in Pennsylvania.</span><a href="#top">Back to the studio ↑</a></footer>
- <nav className="mobile-dock" aria-label="Studio navigation"><a href="#work">▦ <span>The work</span></a><a href="#about">☺ <span>Meet Matt</span></a><a href="#contact">↗ <span>Let’s talk</span></a></nav>
- <dialog ref={dialog} aria-label="Project details" className="project-dialog" onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}><div className="dialog-inner"><button className="close" onClick={()=>dialog.current?.close()} aria-label="Close project">✕</button><div className="dialog-image"><img src={project.image} alt={project.alt}/></div><div className="dialog-copy"><span className="eyebrow">PROJECT {project.number} · {project.category}</span><h2>{project.title}</h2><p>{project.description}</p><div className="about-tags">{project.tags.map(t=><span key={t}>{t}</span>)}</div><a className="button primary" href={project.href}>Explore the website <span aria-hidden="true">↗</span></a><div className="project-pagination"><button onClick={()=>setSelected((selected+3)%4)}>← Previous</button><span>{selected+1} / 4</span><button onClick={()=>setSelected((selected+1)%4)}>Next →</button></div></div></div></dialog>
- </main>
+ <div className="strip" aria-hidden="true"><div>{Array.from({length:4},(_,i)=><div key={i}>{['Custom design','Mobile-first','Development','Redesigns','Site care'].map(t=><span key={t}>{t}</span>)}</div>)}</div></div>
+ <section className="wrap block" id="work">
+ <h2>Selected <em>work</em></h2>
+ <div className="grid">{projects.map((p,i)=><article key={p.title}>
+ <a className="scene" aria-label={'Open '+p.title} href={p.href}><img loading="lazy" src={p.image} alt={p.alt}/></a>
+ <div className="meta">{p.category}</div>
+ <h3><a href={p.href}>{p.title}</a></h3><p>{stories[i]}</p>
+ <a className="line" aria-label={(i<2?"Explore concept for ":"Visit website for ")+p.title} href={p.href}>{i<2?'Explore concept':'Visit website'}</a>
+ </article>)}</div>
+ </section>
+ <section className="wrap split block" id="services"><h2>How I <em>help</em></h2><div>{services.map(([name,body],i)=><details key={name} open={i===0}><summary>{name}</summary><p>{body}</p></details>)}</div></section>
+ <section id="about" className="wrap split block"><div className="portrait"><img loading="lazy" src="/matt-mcginley.jpg" alt="Matt McGinley"/></div><div><h2>Hi, I’m <em>Matt.</em></h2><p>I’m a web designer and personal trainer in Oxford, Pennsylvania. Building my own coaching site taught me how much people want to know before they reach out. What’s included? What does it cost? Who will I be working with?</p><p>For your website, that last one’s easy. You’ll work directly with me, from our first conversation through launch.</p><a className="line" href="#contact">Tell me about your business</a></div></section>
+ <div className="blue"><section className="wrap split block" id="contact"><div><h2>Let’s <em>talk.</em></h2><p>What would you like more customers to do on your site? Tell me a little about your business and I’ll get back to you with ideas and a quote.</p><a href="mailto:matthewmcginley@live.com">matthewmcginley@live.com</a><a href="tel:+14846432219">484-643-2219</a></div><InquiryForm/></section></div>
+ </main><footer className="wrap"><Logo/><a href="#top">Back to top</a></footer></div>
 }

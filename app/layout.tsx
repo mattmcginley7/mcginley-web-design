@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Matt’s Studio | McGinley Web Design",
+  title: "McGinley Web Design | Small Business Websites in Oxford, PA",
   description:
     "Distinct, mobile-first websites for local businesses in Oxford, Pennsylvania and beyond.",
   icons: {
