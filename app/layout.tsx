@@ -17,7 +17,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="night" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{__html: `try { if (localStorage.getItem("mcg-theme")==="day") document.documentElement.dataset.theme="day" } catch {}`}} />
+      </head>
       <body>
         {children}
       </body>

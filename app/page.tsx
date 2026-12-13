@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import ThemeSwitch from "./theme-switch";
 import InquiryForm from "./inquiry-form";
 import { projects } from "./projects";
 
@@ -22,7 +23,8 @@ export default function Home(){
  return <div id="top" onKeyDown={e=>{if(e.key==="Escape")setOpen(false)}}>
  <header className="wrap" onClick={e=>{if((e.target as Element).closest('a'))setOpen(false)}}>
  <Logo/>
- <nav id="navigation" className={open?'open':''}><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a></nav>
+ <nav id="navigation" className={open?'open':''}><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a className="mobile-contact" href="#contact">Let’s talk</a></nav>
+ <ThemeSwitch/>
  <a className="button dark" href="#contact">Let’s talk</a>
  <button className="menu" aria-label={open?'Close menu':'Open menu'} aria-expanded={open} aria-controls="navigation" onClick={()=>setOpen(!open)}><span/><span/></button>
  </header>
@@ -34,7 +36,7 @@ export default function Home(){
  <p>I build custom websites that help small businesses stand out and turn more visitors into customers.</p>
  <div className="actions"><a href="#work" className="button primary">See my work</a><a className="button outline" href="#contact">Start a project</a></div>
  </div>
- <div className="studio-art"><img src="/studio.webp" srcSet="/studio-mobile.webp 960w, /studio.webp 1672w" sizes="(max-width: 760px) 104vw, (min-width: 1500px) 818px, 55vw" alt="Illustration of Matt designing a website for desktop and mobile at sunset" fetchPriority="high" width="1672" height="941"/></div>
+ <div className="studio-art"><img src="/studio.webp" srcSet="/studio-mobile.webp 960w, /studio.webp 1672w" sizes="(max-width: 760px) 104vw, (min-width: 1500px) 818px, 55vw" alt="Illustration of Matt designing a website for desktop and mobile" fetchPriority="high" width="1672" height="941"/><img className="day-art" src="/day.webp" srcSet="/day-mobile.webp 960w, /day.webp 1672w" sizes="(max-width: 760px) 104vw, (min-width: 1500px) 818px, 55vw" alt="" fetchPriority="low" width="1672" height="941"/></div>
  </section>
  <div className="strip" aria-hidden="true"><div>{Array.from({length:4},(_,i)=><div key={i}>{['Custom design','Mobile-first','Development','Redesigns','Site care'].map(t=><span key={t}>{t}</span>)}</div>)}</div></div>
  <section className="wrap block" id="work">

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 366 116" role="img">
+<title>McGinley Web Design</title>
+<defs>
+<linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
+<stop stop-color="#ffef94"/><stop offset=".36" stop-color="#ff9a65"/><stop offset=".72" stop-color="#ff428e"/><stop offset="1" stop-color="#ff00aa"/>
+</linearGradient>
+<path id="type" fill-rule="evenodd" d="M8 78L17 10H35L46 43L65 10H83L76 78H58L63 40L43 70L31 40L26 78Z
+M122 41H106L107 36H99V62H108V55H123V69L115 77H91L83 69V30L91 22H115L122 29Z
+M180 33H162V26H145V62H163V53H153V40H180V68L170 78H137L127 68V20L137 10H171L180 19Z
+M186 22H202V78H186Z
+M208 78V22H224L239 49V22H254V78H239L223 50V78Z
+M260 22H276V64H295V78H260Z
+M300 22H337V36H316V43H334V56H316V64H337V78H300Z
+M341 22H358L367 42L377 22H396L375 58V78H358V58Z"/>
+<path id="star" d="M0-15L2-2 14 0 2 2 0 15-2 2-14 0-2-2Z"/>
+</defs>
+<g transform="translate(17 9) rotate(-3 172 45) skewX(-11) scale(.85 .89)" stroke-linejoin="round">
+<use href="#type" fill="#281042" stroke="#ff108d" stroke-width="3" transform="translate(-2 4)"/>
+<use href="#type" fill="url(#paint)" stroke="#17072d" stroke-width="3"/>
+<use href="#type" fill="url(#paint)" stroke="#fff2ce" stroke-width="1"/>
+</g>
+<path d="M5 98Q129 73 349 74Q198 79 5 98" fill="#ff299b"/>
+<path d="M21 102L56 99M287 99L337 95" stroke="#005669" stroke-width="3"/>
+<text x="175" y="108" font-family="Arial,sans-serif" font-weight="900" font-style="italic" font-size="21" text-anchor="middle" letter-spacing="6.4" fill="#005669">WEB DESIGN</text>
+<g fill="#b51254"><use href="#star" x="28" y="26"/><use href="#star" x="344" y="18"/></g>
+</svg>

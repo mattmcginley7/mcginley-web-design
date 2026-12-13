@@ -41,3 +41,10 @@ test("neon branding and project links are present", () => {
   }
 });
 
+test("new visitors start in night mode and can switch to daylight", async () => {
+  assert.match(html, /<html[^>]*data-theme="night"/);
+  assert.match(html, /role="switch"[^>]*aria-checked="true"/);
+  for (const asset of ["day.webp", "day-mobile.webp", "day-logo.svg"]) {
+    await access(new URL(asset, output));
+  }
+});
