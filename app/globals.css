@@ -221,6 +221,11 @@ body:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
 [data-theme=day] :is(.split,details,nav a){border-color:#35204033}
 [data-theme=day] #about img{border-color:#fff}
 [data-theme=day] .blue{background:linear-gradient(140deg,#ffdccb,#f7ebff 55%,#c7f7f6)}
+[data-theme=day] #contact{color:var(--ink)}
+[data-theme=day] #contact label{font-weight:650}
+[data-theme=day] #contact :is(input,select,textarea){font-weight:500}
+[data-theme=day] #contact a{color:#005366}
+[data-theme=day] #contact a:hover{color:var(--pink);opacity:1}
 [data-theme=day] #contact p{color:#372741}
 [data-theme=day] :is(input,textarea,select){background-color:#fffcfa;color:#21142d;border-color:#907992}
 [data-theme=day] ::placeholder{color:#705f75}
